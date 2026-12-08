@@ -16,12 +16,13 @@ void main() {
   const cfg = 'client\ndev tun\nproto tcp\nremote 1.2.3.4 443\n'
       '<ca>\nABC\n</ca>\n';
   final b64 = base64.encode(utf8.encode(cfg));
+  final b64b = base64.encode(utf8.encode(cfg.replaceAll('1.2.3.4', '5.6.7.8')));
   final csv = '*vpn_servers\n'
       '#HostName,IP,Score,Ping,Speed,CountryLong,CountryShort,NumVpnSessions,'
       'Uptime,TotalUsers,TotalTraffic,LogType,Operator,Message,'
       'OpenVPN_ConfigData_Base64\n'
       'host1,1.2.3.4,900,20,50000000,Japan,JP,5,1,1,1,2weeks,Op,msg,$b64\n'
-      'host2,5.6.7.8,100,30,10000000,Korea Republic of,KR,5,1,1,1,2weeks,Op,,$b64\n'
+      'host2,5.6.7.8,100,30,10000000,Korea Republic of,KR,5,1,1,1,2weeks,Op,,$b64b\n'
       '*\n';
   final l = parseVpnGateCsv(csv);
   expect(l.length == 2, 'two servers parsed, got ${l.length}');

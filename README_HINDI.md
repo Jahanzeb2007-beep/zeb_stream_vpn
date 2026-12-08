@@ -9,7 +9,7 @@
 2. `zeb_stream_vpn.zip` के अंदर की सारी फ़ाइलें रेपो में अपलोड करो (वही unpack तरीका जो ZEB Player में इस्तेमाल करते हो)।
 3. अलग से दी गई `build-apk.yml` फ़ाइल को रेपो में `.github/workflows/build-apk.yml` नाम से अपलोड करो।
 4. रेपो में **Actions → Build ZEB Stream VPN APK → Run workflow** दबाओ।
-5. 10-20 मिनट बाद APK **Releases** में (या Actions के Artifacts में) मिलेगा। `arm64-v8a` वाली APK ज़्यादातर फ़ोन के लिए सही है।
+5. 10-20 मिनट बाद APK **Releases** में (या Actions के Artifacts में) मिलेगा। सिर्फ़ एक APK (`ZEB-Stream-VPN.apk`) बनती है, जो Vivo Y15s (Android 11) पर चलती है।
 
 95 MB वाला sing-box इंजन अपलोड करने की ज़रूरत नहीं: बिल्ड के दौरान GitHub अपने आप वही पक्का वर्शन उतार लेता है (हैश चेक हो चुका है)।
 यह प्रोजेक्ट GPL-3.0 है (प्लगइन की वजह से), इसलिए सोर्स कोड APK पाने वालों को उपलब्ध रखना होता है।
