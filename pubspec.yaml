@@ -1,0 +1,39 @@
+name: zeb_stream_vpn
+description: ZEB Stream VPN - fast streaming VPN client (sing-box + OpenVPN engines) for ZEB Player.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+  flutter: '>=3.32.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # GPL-3.0 sing-box plugin. The GitHub workflow downloads it (pinned commit)
+  # into packages/flutter_singbox_client before `flutter pub get`.
+  flutter_singbox_client:
+    path: packages/flutter_singbox_client
+  # OpenVPN engine (ics-openvpn, GPL-3.0) for OpenVPN / VPN Gate servers.
+  # Pinned to an exact commit so every build uses the same code.
+  openvpn_flutter:
+    git:
+      url: https://github.com/nizwar/openvpn_flutter.git
+      ref: 9c4717fa7b50f77a06583fbd879f87370c43e6eb
+  shared_preferences: ^2.3.0
+  http: ^1.2.0
+  mobile_scanner: ^6.0.0
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter:
+  uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/icon/icon.png
+  adaptive_icon_background: "#0A1628"
+  adaptive_icon_foreground: assets/icon/icon_fg.png
