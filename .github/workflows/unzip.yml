@@ -1,0 +1,68 @@
+name: Auto Unzip
+
+# Is file ko repo me `.github/workflows/unzip.yml` naam se rakho.
+# Phir repo ke ROOT me koi bhi .zip upload karo (jaise zeb_stream_vpn_openvpn.zip).
+# Ye apne-aap unzip karke saari files repo me daal dega aur zip hata dega.
+# Manual bhi chala sakte ho: Actions -> Auto Unzip -> Run workflow.
+
+on:
+  push:
+    paths:
+      - "*.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Unzip every zip in repo root
+        run: |
+          set -e
+          shopt -s nullglob
+          zips=(*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then
+            echo "No zip in repo root - nothing to do."
+            exit 0
+          fi
+          for z in "${zips[@]}"; do
+            echo "== Unzipping $z"
+            rm -rf /tmp/unz && mkdir -p /tmp/unz
+            unzip -q -o "$z" -x '.git/*' '.github/*' '__MACOSX/*' -d /tmp/unz
+            # Agar zip ke andar sirf ek folder hai, uske andar ki files lo
+            entries=$(ls -A /tmp/unz | wc -l)
+            if [ "$entries" -eq 1 ] && [ -d "/tmp/unz/$(ls -A /tmp/unz)" ]; then
+              src="/tmp/unz/$(ls -A /tmp/unz)"
+            else
+              src="/tmp/unz"
+            fi
+            cp -a "$src"/. ./
+            git rm -q --cached "$z" 2>/dev/null || true
+            rm -f "$z"
+          done
+
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git commit -q -m "Auto unzip: add project files"
+          git push
+          
